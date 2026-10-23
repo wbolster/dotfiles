@@ -61,6 +61,7 @@ RO_BIND_MOUNTS_GENERIC = (
     "/lib64",
     "/usr",
     "/var/lib/flatpak",
+    "~/.cache/ms-playwright",
     "~/.config/git",
     "~/.config/mise",
     "~/.local/npm",
