@@ -33,7 +33,6 @@ BWRAP_BASE_ARGS = (
     ("--proc", "/proc"),
     ("--perms", "0700", "--tmpfs", str(XDG_RUNTIME_DIR)),
     ("--tmpfs", "/tmp"),
-    ("--tmpfs", str(pathlib.Path.home())),
 )
 ENV_VARS = (
     "EDITOR",
@@ -278,6 +277,14 @@ def main() -> None:
         ]
 
     bwrap_base_args = [*BWRAP_BASE_ARGS]
+
+    if args.home_persistent:
+        home_persistent = home / ".local/state/isolate/homes" / escaped_path(cwd)
+        home_persistent.mkdir(parents=True, exist_ok=True)
+        rw_binds.append((home_persistent, home))
+    else:
+        bwrap_base_args.append(("--tmpfs", str(home)))
+
     if legacy_tiocsti_enabled():
         bwrap_base_args.append(("--new-session",))
 
@@ -345,6 +352,14 @@ def main() -> None:
     exec_args.append("bwrap")
     for bwrap_args_group in bwrap_base_args:
         exec_args += bwrap_args_group
+    for bind_entry in sorted(
+        [
+            *(("--ro-bind", source, target) for source, target in ro_binds),
+            *(("--bind", source, target) for source, target in rw_binds),
+        ],
+        key=operator.itemgetter(2),
+    ):
+        exec_args += bind_entry
     for source, target in symlinks:
         exec_args += [
             "--symlink",
@@ -355,14 +370,6 @@ def main() -> None:
             ),
             source,
         ]
-    for bind_entry in sorted(
-        [
-            *(("--ro-bind", source, target) for source, target in ro_binds),
-            *(("--bind", source, target) for source, target in rw_binds),
-        ],
-        key=operator.itemgetter(2),
-    ):
-        exec_args += bind_entry
     for target, fp in injected_files.items():
         exec_args += ["--perms", "0644", "--file", str(fp.fileno()), target]
     for path in REMOUNT_RO_BIND_MOUNTS:
@@ -407,6 +414,11 @@ def parse_args() -> argparse.Namespace:
         choices=["rw", "ro", "no"],
         default="no",
         help=f"propagate GnuPG as ro (default) or rw, or not at all {security_note}",
+    )
+    parser.add_argument(
+        "--home-persistent",
+        action="store_true",
+        help="use a persistent home dir (per cwd)",
     )
     parser.add_argument(
         "--mask",
