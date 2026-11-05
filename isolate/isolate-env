@@ -99,6 +99,7 @@ RW_BIND_MOUNTS_GENERIC = ()
 RW_BIND_MOUNTS_PROGRAMS = {
     "claude": ("~/.claude", "~/.claude.json"),
     "codex": ("~/.codex",),
+    "pi": ("~/.pi",),
 }
 SHELL_RO_BIND_MOUNTS_GENERIC = (
     "~/.config/bat",
