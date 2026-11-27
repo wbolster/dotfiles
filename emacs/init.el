@@ -2699,7 +2699,7 @@ With a prefix arg, choose from variations: full path, line numbers, urls, etc."
    '((consult-grep buffer)
      (consult-location buffer)
      (file (vertico-sort-function . vertico-sort-directories-first)
-           (:keymap . vertico-directory-map))
+      (:keymap . vertico-directory-map))
      (imenu buffer)))
   :functions
   vertico--candidate
@@ -3715,7 +3715,7 @@ defined as lowercase."
         ;; (visual-fill-column-mode)
         (virtual-auto-fill-mode))
     (setopt fill-column w/wrap-lines-saved-fill-column
-          visual-fill-column-width nil)
+            visual-fill-column-width nil)
     ;; (visual-line-mode -1)
     ;; (auto-fill-mode)
     ;; (virtual-auto-fill-mode -1)
