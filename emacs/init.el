@@ -1517,28 +1517,28 @@ With a prefix arg, choose from variations: full path, line numbers, urls, etc."
      (monospace
       :default-family "Monospace")
      ,@(when (member "Adwaita Mono" (font-family-list))
-         '((adwaita-mono
-            :default-family "Adwaita Mono")))
+        '((adwaita-mono
+           :default-family "Adwaita Mono")))
      ,@(when (member "Iosevka" (font-family-list))
-         '((iosevka-regular
-            :default-family "Iosevka"
-            :default-weight light
-            :default-width normal)))
+        '((iosevka-regular
+           :default-family "Iosevka"
+           :default-weight light
+           :default-width normal)))
      ,@(when (member "Iosevka Slab" (font-family-list))
-         '((iosevka-slab-regular
-            :default-family "Iosevka Slab"
-            :default-weight light
-            :default-width normal)))
+        '((iosevka-slab-regular
+           :default-family "Iosevka Slab"
+           :default-weight light
+           :default-width normal)))
      ,@(when (member "Iosevka Slab Full" (font-family-list))
-         ;; custom build with all widths and weights included
-         '((iosevka-slab-semi-condensed
-            :default-family "Iosevka Slab Full"
-            :inherit iosevka-slab-regular
-            :default-width semi-condensed)
-           (iosevka-slab-condensed
-            :default-family "Iosevka Slab Full"
-            :inherit iosevka-slab-regular
-            :default-width condensed)))))
+        ;; custom build with all widths and weights included
+        '((iosevka-slab-semi-condensed
+           :default-family "Iosevka Slab Full"
+           :inherit iosevka-slab-regular
+           :default-width semi-condensed)
+          (iosevka-slab-condensed
+           :default-family "Iosevka Slab Full"
+           :inherit iosevka-slab-regular
+           :default-width condensed)))))
   :config
   (fontaine-set-preset
    (or (fontaine-restore-latest-preset)
