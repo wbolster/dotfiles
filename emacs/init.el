@@ -1441,7 +1441,7 @@ With a prefix arg, choose from variations: full path, line numbers, urls, etc."
                            (no-delete-other-windows . t)))))
   (add-to-list
    'display-buffer-alist
-   `(,(rx bos "*Warnings*" eos)
+   `(,(rx bos (or "*Compile-Log" "*Warnings*") eos)
      display-buffer-in-side-window
      (side . bottom)))
 
