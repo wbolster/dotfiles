@@ -526,16 +526,21 @@ def normalize_binds_or_symlinks(
 
 
 def parse_path(s: str) -> pathlib.Path:
-    return pathlib.Path(s).expanduser().absolute()
+    # Normalise ‘..’ components, but do not resolve symlinks, because resolved
+    # paths may not exist inside the new fs namespace. Note: use
+    # os.path.abspath() b/c pathlib.Path.absolute() preserves ‘..’.
+    return pathlib.Path(os.path.abspath(os.path.expanduser(s)))
 
 
 def parse_bind(spec: str) -> Bind:
     source, sep, target = spec.partition(":")
     if not source:
         raise argparse.ArgumentTypeError("source path is empty")
-    source_path = parse_path(source)
+    # Resolve only the source, not the target. Resolving on the host side would
+    # end up using wrong mount points inside the sandbox.
+    source_path = pathlib.Path(source).expanduser().resolve()
     if not sep:
-        target_path = source_path
+        target_path = parse_path(source)
     elif target:
         target_path = parse_path(target)
     else:
