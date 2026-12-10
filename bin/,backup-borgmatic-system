@@ -4,6 +4,11 @@ set -eux
 
 ,backup-touch-exclude-files
 
-sudo borgmatic \
+systemd-inhibit \
+    --who="borgmatic" \
+    --what="sleep:shutdown" \
+    --why="backup in progress" \
+    sudo \
+    borgmatic \
     create --stats --progress \
     list
