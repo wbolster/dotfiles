@@ -10,5 +10,6 @@
  (magit-merge
   (magit-merge:--strategy-option . 2))
  (magit-rebase
+  (magit-rebase:--exec . 2)
   (magit-merge:--strategy-option . 2)
   (magit-merge:--strategy . 2)))
