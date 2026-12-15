@@ -541,6 +541,7 @@ if [[ $PS1 ]]; then
     # Directory changing (and creation)
     export CDPATH=.:~/Projects
     shopt -s autocd
+    shopt -s cdable_vars
     ..() { cd .. ; }
     -() { cd - ; }
     cd() {
