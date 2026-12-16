@@ -463,7 +463,7 @@ With a prefix arg, choose from variations: full path, line numbers, urls, etc."
    "C-p" #'compilation-previous-error)
   :custom
   (compilation-always-kill t)
-  (compilation-scroll-output t)
+  (compilation-scroll-output 'first-error)
   :config
 
   (defun w/compilation-mode-hook ()
